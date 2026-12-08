@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for the StratosEmail Android and desktop application.">
+  <title>StratosEmail Privacy Policy</title>
+  <style>
+    :root { color-scheme: light; --ink: #0f172a; --soft: #475569; --paper: #f5f6f8; --accent: #2f617c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 64px 0 80px; }
+    header { border-bottom: 3px solid var(--accent); padding-bottom: 24px; margin-bottom: 36px; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; }
+    h2 { margin-top: 38px; font-size: 1.35rem; }
+    p, li { max-width: 72ch; }
+    .meta { color: var(--soft); }
+    a { color: #2f617c; }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid #cbd5e1; color: var(--soft); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>StratosEmail Privacy Policy</h1>
+      <div class="meta">Effective 8 December 2026 · Developer: Bhupendra Warade (Saptasati / Stratos Suite)</div>
+    </header>
+
+    <p>StratosEmail is a local-first business email client built for the Stratos Suite. Your email bodies, attachments, drafts, and mailbox credentials stay on your own devices (your paired desktop PC and your Android device). StratosEmail contains no advertising, sells no user data, and does not run a cloud copy of your mailbox.</p>
+    <p><strong><a href="#delete-data">Request deletion of your device pairing or app data</a></strong> — no app installation is required.</p>
+
+    <h2>1. Information handled by the app</h2>
+    <p>Depending on the accounts and features you configure, StratosEmail processes and stores on your device:</p>
+    <ul>
+      <li>email headers, subjects, sender/recipient addresses, message bodies (plain text and sanitized HTML), and attachments you view or send;</li>
+      <li>mailbox configuration and authentication tokens (paired desktop device tokens, optional Cloudflare Access service headers, and optional direct IMAP/SMTP credentials), encrypted on Android using <code>AndroidKeyStore</code> AES-256-GCM;</li>
+      <li>local search index, triage states (Done, Snoozed, Starred, Trash), drafts, and AI/MCP proposals, stored inside a SQLCipher-encrypted local Room database with Android Auto Backup disabled;</li>
+      <li>camera frames used transiently on-device when you scan a desktop pairing QR code (never saved or uploaded); and</li>
+      <li>optional biometric verification via Android BiometricPrompt to unlock the app (handled exclusively by the OS; StratosEmail never sees biometric data).</li>
+    </ul>
+
+    <h2>2. Network connections you configure</h2>
+    <ul>
+      <li><strong>Your own StratosEmail Desktop Hub:</strong> When paired via QR code, the Android app syncs deltas, attachments, and mutations over HTTPS directly with your own PC Hub (optionally protected by your own Cloudflare Access policy).</li>
+      <li><strong>Direct mail server fallback (optional):</strong> If you configure a mailbox for offline fallback, the app connects directly over TLS (IMAPS/SMTPS) to your mail provider (such as Rediffmail Pro or your organization's IMAP server) without any developer intermediary server.</li>
+      <li><strong>Push wakeup notifications (optional):</strong> If you enable push notifications, your paired PC sends an opaque wakeup signal (sequence number and urgent count only — zero email text, senders, subjects, or attachments) through Firebase Cloud Messaging (FCM) so your phone wakes and fetches updates directly from your PC Hub.</li>
+      <li><strong>On-device QR barcode scanning:</strong> QR pairing uses Google ML Kit Barcode Scanning on-device. The ML Kit SDK may collect technical diagnostics per <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>.</li>
+    </ul>
+
+    <h2>3. Human-approved sending and AI safety</h2>
+    <p>StratosEmail never sends email automatically. Outgoing replies and AI-proposed messages always require explicit user review and confirmation before transmission. Remote images in HTML emails are blocked by default to prevent tracking pixels unless you choose to load them.</p>
+
+    <h2 id="delete-data">4. Retention and data deletion</h2>
+    <p>You can revoke a paired Android device at any time from StratosEmail Desktop (Settings → Devices) or clear/uninstall the Android app to erase the encrypted local database and Android Keystore keys immediately. For any data or account inquiry, email <a href="mailto:bhupendrafire@gmail.com?subject=StratosEmail%20data%20and%20privacy%20request">bhupendrafire@gmail.com</a>. Verified requests are completed within 30 days.</p>
+
+    <footer>
+      StratosEmail · Saptasati / Stratos Suite · Contact: <a href="mailto:bhupendrafire@gmail.com">bhupendrafire@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>
