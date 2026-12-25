@@ -23,7 +23,7 @@
   <main>
     <header>
       <h1>StratosEmail Privacy Policy</h1>
-      <div class="meta">Effective 8 December 2026 · Developer: Bhupendra Warade (Saptasati / Stratos Suite)</div>
+      <div class="meta">Effective 25 December 2026 · Developer: Bhupendra Warade (Saptasati / Stratos Suite)</div>
     </header>
 
     <p>StratosEmail is a local-first business email client built for the Stratos Suite. Your email bodies, attachments, drafts, and mailbox credentials stay on your own devices (your paired desktop PC and your Android device). StratosEmail contains no advertising, sells no user data, and does not run a cloud copy of your mailbox.</p>
@@ -33,17 +33,19 @@
     <p>Depending on the accounts and features you configure, StratosEmail processes and stores on your device:</p>
     <ul>
       <li>email headers, subjects, sender/recipient addresses, message bodies (plain text and sanitized HTML), and attachments you view or send;</li>
-      <li>mailbox configuration and authentication tokens (paired desktop device tokens, optional Cloudflare Access service headers, and optional direct IMAP/SMTP credentials), encrypted on Android using <code>AndroidKeyStore</code> AES-256-GCM;</li>
-      <li>local search index, triage states (Done, Snoozed, Starred, Trash), drafts, and AI/MCP proposals, stored inside a SQLCipher-encrypted local Room database with Android Auto Backup disabled;</li>
-      <li>camera frames used transiently on-device when you scan a desktop pairing QR code (never saved or uploaded); and</li>
+      <li>mailbox configuration and authentication tokens (paired desktop device tokens, optional Stratos / ToolRoom Hub session tokens, optional Cloudflare Access service headers, and optional direct IMAP/SMTP credentials), encrypted on Android using <code>AndroidKeyStore</code> AES-256-GCM;</li>
+      <li>local search index, contact directory, triage states (Done, Snoozed, Starred, Trash), drafts, and AI/MCP proposals, stored inside a SQLCipher-encrypted local Room database with Android Auto Backup disabled;</li>
+      <li>camera frames used transiently on-device when you scan a desktop pairing QR code (never saved or uploaded);</li>
+      <li>optional microphone audio (<code>RECORD_AUDIO</code>) recorded only when you explicitly initiate a voice note or dictation inside Stratos Chat (never recorded in the background; audio is sent only to the Stratos / ToolRoom Hub workspace you signed into); and</li>
       <li>optional biometric verification via Android BiometricPrompt to unlock the app (handled exclusively by the OS; StratosEmail never sees biometric data).</li>
     </ul>
 
     <h2>2. Network connections you configure</h2>
     <ul>
       <li><strong>Your own StratosEmail Desktop Hub:</strong> When paired via QR code, the Android app syncs deltas, attachments, and mutations over HTTPS directly with your own PC Hub (optionally protected by your own Cloudflare Access policy).</li>
+      <li><strong>Optional Stratos / ToolRoom Hub connections:</strong> If you sign in to an optional Stratos / ToolRoom Hub server (such as <code>toolroom.saptasati.co.in</code> or your organization's self-hosted Hub), the app connects over HTTPS using your account token to sync authorized workspace chat, tasks, alerts, calendar events, CAD/PDF files, and encrypted archive backups. Standalone email and desktop pairing work without connecting to ToolRoom Hub.</li>
       <li><strong>Direct mail server fallback (optional):</strong> If you configure a mailbox for offline fallback, the app connects directly over TLS (IMAPS/SMTPS) to your mail provider (such as Rediffmail Pro or your organization's IMAP server) without any developer intermediary server.</li>
-      <li><strong>Push wakeup notifications (optional):</strong> If you enable push notifications, your paired PC sends an opaque wakeup signal (sequence number and urgent count only — zero email text, senders, subjects, or attachments) through Firebase Cloud Messaging (FCM) so your phone wakes and fetches updates directly from your PC Hub.</li>
+      <li><strong>FCM push notifications (sync signal only, optional):</strong> If you enable push notifications, StratosEmail registers an installation push token with Firebase Cloud Messaging (FCM) and your paired Hub/push relay. Push messages carry only an opaque sync wakeup signal (sequence number and urgent count — zero email text, senders, subjects, or attachments) so the app wakes and fetches updates directly over HTTPS from your Hub.</li>
       <li><strong>On-device QR barcode scanning:</strong> QR pairing uses Google ML Kit Barcode Scanning on-device. The ML Kit SDK may collect technical diagnostics per <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>.</li>
     </ul>
 
